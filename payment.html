@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Payment - Paradise Hotel</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="hotel-payment-page">
+
+<div class="hotel-payment-container">
+
+    <header class="payment-heading">
+        <p class="payment-brand">PARADISE HOTEL</p>
+        <h1>Complete Your Booking</h1>
+        <p>Review your reservation and select a payment method.</p>
+    </header>
+
+    <div class="hotel-payment-grid">
+
+        
+    <section class="booking-summary">
+    <h2>Booking Summary</h2>
+    <p class="payment-summary-intro">Your reservation details</p>
+
+    <div class="summary-item">
+        <span>Guest</span>
+        <strong>{{ booking[1] }}</strong>
+    </div>
+
+    <div class="summary-item">
+        <span>Room Number</span>
+        <strong>{{ booking[2] }}</strong>
+    </div>
+
+    <div class="summary-item">
+        <span>Room Type</span>
+        <strong>{{ booking[3] }}</strong>
+    </div>
+
+    <div class="summary-item">
+        <span>Guests</span>
+        <strong>{{ booking[6] }} Adult(s)</strong>
+    </div>
+
+    <div class="summary-item">
+        <span>Check-in</span>
+        <strong>{{ booking[4].strftime('%d-%m-%Y') }}</strong>
+    </div>
+
+    <div class="summary-item">
+        <span>Check-out</span>
+        <strong>{{ booking[5].strftime('%d-%m-%Y') }}</strong>
+    </div>
+
+    <div class="payment-total">
+        <span>Total Amount</span>
+        <strong>₹{{ booking[7] }}</strong>
+        <small>For your complete stay</small>
+    </div>
+</section>
+
+        <section class="payment-details">
+            <h2>Payment Details</h2>
+            <p class="payment-summary-intro">
+                Select your preferred payment method.
+            </p>
+
+            <form method="POST"
+                  action="{{ url_for('payment') }}"
+                  id="paymentForm">
+
+                <input type="hidden"
+                       name="reservation_id"
+                       value="{{ booking[0] }}">
+
+                <label for="payment_method">Payment Method *</label>
+
+                <select id="payment_method"
+                        name="payment_method"
+                        required>
+                    <option value="">Select payment method</option>
+                    <option value="UPI">UPI</option>
+                    <option value="Credit Card">Credit Card</option>
+                    <option value="Debit Card">Debit Card</option>
+                    <option value="Cash">Cash</option>
+                </select>
+
+                <div class="payment-demo-notice">
+                    <strong>Demo payment</strong>
+                    <p>
+                        This academic project records a simulated payment
+                        in the database. No actual card details or money
+                        are processed.
+                    </p>
+                </div>
+
+                <button type="submit" class="payment-submit">
+                    Confirm Payment · ₹{{ booking[7] }}
+                </button>
+            </form>
+
+            <div class="payment-links">
+                <a href="{{ url_for('rooms') }}">← Back to Rooms</a>
+                <a href="{{ url_for('home') }}">Home</a>
+            </div>
+        </section>
+
+    </div>
+
+</div>
+
+</body>
+</html>

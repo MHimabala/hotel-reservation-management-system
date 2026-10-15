@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book Your Stay - Paradise Hotel</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="booking-page">
+
+<div class="booking-container">
+    <div class="booking-box">
+
+        <header class="booking-heading">
+            <p class="booking-brand">PARADISE HOTEL</p>
+            <h1>Book Your Stay</h1>
+            <p class="booking-subtitle">
+                Complete the details below to reserve your room.
+            </p>
+        </header>
+
+        <section class="selected-room">
+            <div class="room-summary-heading">
+                <div>
+                    <p class="room-summary-label">YOUR SELECTION</p>
+                    <h2>Room {{ room[1] }}</h2>
+                    <p class="room-summary-type">{{ room[2] }} Room</p>
+                </div>
+
+                <span class="room-status">{{ room[4] }}</span>
+            </div>
+
+            <div class="room-summary-price">
+                <span>Room price</span>
+                <strong>₹{{ room[3] }} <small>/ night</small></strong>
+            </div>
+        </section>
+
+        <form method="POST"
+              action="{{ url_for('booking') }}"
+              id="bookingForm">
+
+            <input type="hidden"
+                   name="room_id"
+                   value="{{ room[0] }}">
+
+            <h2 class="form-section-title">Guest Details</h2>
+
+            <div class="booking-fields">
+
+                <div class="booking-field">
+                    <label for="full_name">Full Name *</label>
+                    <input type="text"
+                           id="full_name"
+                           name="full_name"
+                           placeholder="Enter your full name"
+                           autocomplete="name"
+                           maxlength="100"
+                           required>
+                </div>
+
+                <div class="booking-field">
+                    <label for="email">Email Address *</label>
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           placeholder="name@example.com"
+                           autocomplete="email"
+                           required>
+                </div>
+
+                <div class="booking-field">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel"
+                           id="phone"
+                           name="phone"
+                           placeholder="Enter your phone number"
+                           autocomplete="tel"
+                           maxlength="20"
+                           required>
+                </div>
+
+                <div class="booking-field">
+                    <label for="number_of_guests">Number of Guests *</label>
+                    <input type="number"
+                           id="number_of_guests"
+                           name="number_of_guests"
+                           min="1"
+                           max="10"
+                           value="1"
+                           required>
+                </div>
+
+            </div>
+
+            <h2 class="form-section-title">Stay Details</h2>
+
+            <div class="booking-fields">
+
+                <div class="booking-field">
+                    <label for="check_in">Check-In Date *</label>
+                    <input type="date"
+                           id="check_in"
+                           name="check_in"
+                           required>
+                </div>
+
+                <div class="booking-field">
+                    <label for="check_out">Check-Out Date *</label>
+                    <input type="date"
+                           id="check_out"
+                           name="check_out"
+                           required>
+                </div>
+
+            </div>
+
+            <div class="booking-field special-request-field">
+                <label for="special_requests">Special Requests</label>
+                <textarea id="special_requests"
+                          name="special_requests"
+                          rows="3"
+                          maxlength="500"
+                          placeholder="Any special requests? (Optional)"></textarea>
+            </div>
+
+            <p class="booking-note">
+                Fields marked * are required. Your booking will proceed to payment.
+            </p>
+
+            <button type="submit" class="booking-submit">
+                Confirm Booking
+            </button>
+
+        </form>
+
+        <nav class="booking-links" aria-label="Booking navigation">
+            <a href="{{ url_for('rooms') }}">← Back to Rooms</a>
+            <a href="{{ url_for('home') }}">Home</a>
+        </nav>
+
+    </div>
+</div>
+
+<script>
+    const checkIn = document.getElementById("check_in");
+    const checkOut = document.getElementById("check_out");
+    const bookingForm = document.getElementById("bookingForm");
+
+    // Use today's date as the earliest check-in date.
+    const today = new Date();
+    const localToday = [
+        today.getFullYear(),
+        String(today.getMonth() + 1).padStart(2, "0"),
+        String(today.getDate()).padStart(2, "0")
+    ].join("-");
+
+    checkIn.min = localToday;
+    checkOut.min = localToday;
+
+    checkIn.addEventListener("change", function () {
+        if (checkIn.value) {
+            const nextDay = new Date(checkIn.value + "T00:00:00");
+            nextDay.setDate(nextDay.getDate() + 1);
+
+            const minimumCheckout = [
+                nextDay.getFullYear(),
+                String(nextDay.getMonth() + 1).padStart(2, "0"),
+                String(nextDay.getDate()).padStart(2, "0")
+            ].join("-");
+
+            checkOut.min = minimumCheckout;
+
+            if (checkOut.value && checkOut.value < minimumCheckout) {
+                checkOut.value = "";
+            }
+        } else {
+            checkOut.min = localToday;
+        }
+    });
+
+    bookingForm.addEventListener("submit", function (event) {
+        if (checkIn.value && checkOut.value &&
+            checkOut.value <= checkIn.value) {
+            event.preventDefault();
+            alert("Check-out date must be after check-in date.");
+            checkOut.focus();
+        }
+    });
+</script>
+
+</body>
+</html>

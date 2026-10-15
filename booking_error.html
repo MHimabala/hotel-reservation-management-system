@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Error - Paradise Hotel</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .error-card {
+            max-width: 550px;
+            margin: 100px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+            text-align: center;
+        }
+
+        .error-card h1 {
+            color: #c0392b;
+        }
+
+        .error-card p {
+            font-size: 17px;
+            margin: 20px 0;
+        }
+
+        .error-actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .error-actions a {
+            display: inline-block;
+            padding: 12px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .primary-link {
+            background: #ffb900;
+            color: #111;
+        }
+
+        .secondary-link {
+            background: #eee;
+            color: #222;
+        }
+    </style>
+</head>
+<body>
+    <div class="error-card">
+        <h1>Booking Error</h1>
+        <p>{{ message }}</p>
+
+        <div class="error-actions">
+            <a class="primary-link"
+               href="{{ url_for('booking', room_id=room_id) }}">
+                Back to Booking
+            </a>
+
+            <a class="secondary-link"
+               href="{{ url_for('rooms') }}">
+                View Rooms
+            </a>
+        </div>
+    </div>
+</body>
+</html>

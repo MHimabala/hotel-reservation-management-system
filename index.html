@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hotel Reservation System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar Starts -->
+
+    <nav>
+
+        <div class="logo">
+
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Hotel Logo">
+
+            <h2>Paradise Hotel</h2>
+
+        </div>
+
+        <ul>
+
+            <a href="{{ url_for('home') }}">Home</a>
+<a href="{{ url_for('rooms') }}">Rooms</a>
+<a href="{{ url_for('login') }}">Login</a>
+<a href="{{ url_for('register') }}">Register</a>
+
+        </ul>
+
+    </nav>
+    <!-- Hero Section Starts -->
+
+<header class="hero">
+
+    <div class="hero-content">
+
+        <h1>Hotel Reservation and Management System</h1>
+
+        <p>Luxury Stay, Comfort & Elegance</p>
+
+        <p>Book your dream vacation with us and enjoy premium hospitality.</p>
+
+        <div class="hero-buttons">
+
+            
+        <a href="{{ url_for('rooms') }}" class="btn">Book Now</a>
+
+        <a href="{{ url_for('rooms') }}" class="btn btn-secondary">Explore Rooms</a>
+
+        </div>
+
+    </div>
+
+</header>
+
+<!-- Hero Section Ends -->
+
+    <!-- Navigation Bar Ends -->
+
+</body>
+
+</html>
